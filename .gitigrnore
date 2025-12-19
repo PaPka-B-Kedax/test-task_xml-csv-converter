@@ -20,7 +20,3 @@ arh/
 bad/
 *.log
 *.csv
-
-# Git
-.git
-.gitignore
