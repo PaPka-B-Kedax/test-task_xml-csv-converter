@@ -1,20 +1,16 @@
-# Python
 __pycache__/
 *.py[cod]
 *$py.class
 
-# Environments
 .env
 .venv
 env/
 venv/
 ENV/
 
-# IDE
 .idea/
 .vscode/
 
-# Project specific (папки, которые скрипт создает сам)
 log/
 arh/
 bad/
