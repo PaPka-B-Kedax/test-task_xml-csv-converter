@@ -54,14 +54,14 @@ def get_encoding(file_path: Path) -> str:
 def open_xml(file_path: Path) -> tuple:
     try:
         tree = ET.parse(file_path)
-    except FileNotFoundError:
-        logging.error("Ошибка: файл не найден")
+    except FileNotFoundError as e:
+        logging.error(f"Ошибка: файл не найден {e}")
         return [], False
     except ET.ParseError as e:
         logging.error(f"Ошибка структуры XML: {e}")
         return [], False
     except Exception as e:
-        logging.error(f"Ошибка при открытии: {e}")
+        logging.error(f"Ошибка при открытии файла: {e}")
         return [], False
     
     root = tree.getroot()
@@ -151,7 +151,7 @@ def filtering(data_payer: list, blacklist: set) -> list:
             try:
                 datetime.strptime(period, "%m%Y")
             except ValueError:
-                logging.warning(f"Период не соответствует формату! Пропускаем.")
+                logging.warning(f"Неправильный период! Лицсч: {payer['account']}, Период: {payer['period']}. Пропускаем.")
                 continue
 
         amount = payer['amount']
@@ -222,7 +222,7 @@ def main(path: Path):
         try:
             file_path.replace(bad_dir / file_path.name)
         except OSError as e:
-            logging.error(f"Не удалось переместить файл в bad: {e}")
+            logging.error(f"Ошибка: Не удалось переместить файл в bad {e}")
         return
     if not data_payer:
         logging.warning("Файл целый, но не содержит записей о плательщиках.")
@@ -240,13 +240,13 @@ def main(path: Path):
             file_path.replace(arh_dir / file_path.name)
             logging.info("Файл обработан и перемещён в папку arh.")
         except OSError as e:
-            logging.error(f"Не удалось переместить файл в arh: {e}")
+            logging.error(f"Ошибка: Не удалось переместить файл в arh {e}")
     else:
         try:
             file_path.replace(bad_dir / file_path.name)
             logging.error("Ошибка записи csv. Файл перемещён в bad.")
         except OSError as e:
-            logging.error(f"Не удалось переместить файл в bad: {e}")
+            logging.error(f"Ошибка: Не удалось переместить файл в bad {e}")
     
     logging.info("Конец обработки файла")
 
